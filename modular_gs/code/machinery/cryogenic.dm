@@ -9,7 +9,7 @@
 // /obj/machinery/cryopod/tele/mouse_drop_receive(mob/living/target, mob/living/user, params)
 // 	if (iscarbon(target))
 // 		var/mob/living/carbon/person = target
-// 		person.save_persistent_fat()
+// 		person.save_persistent_body_mass()
 
 // 	return ..()
 

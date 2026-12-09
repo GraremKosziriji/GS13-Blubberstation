@@ -1,6 +1,7 @@
 /datum/modular_persistence
 	var/real_fat = 0
 	var/perma_fat = 0
+	var/muscle_real = 0
 	var/micro_calorite_poisoning = 0
 	/// What is the max amount of hardcore fatty points have we built up as a streak?
 	var/hardcore_fatty_max_streak = 0
@@ -12,10 +13,12 @@
 	/// How much perma fatness is the mob able to put off?
 	var/perma_fatness_loss_stored = 1000
 
-/mob/living/carbon/proc/save_persistent_fat(datum/modular_persistence/persistence)
+/mob/living/carbon/proc/save_persistent_body_mass(datum/modular_persistence/persistence)
 	persistence.real_fat = fatness_real
 
 	persistence.perma_fat = fatness_perma
+
+	persistence.muscle_real = muscle_real
 
 	// we save this all the time, but we'll only load if we have the prefs
 	persistence.micro_calorite_poisoning = micro_calorite_poisoning
@@ -32,7 +35,7 @@
 	persistence.perma_fatness_loss_stored = perma_fatness_loss_stored
 
 
-/mob/living/carbon/proc/load_persistent_fat(datum/modular_persistence/persistence)
+/mob/living/carbon/proc/load_persistent_body_mass(datum/modular_persistence/persistence)
 	if (isnull(client))
 		return
 
@@ -70,6 +73,9 @@
 		micro_calorite_poisoning = persistence.micro_calorite_poisoning
 	else
 		persistence.micro_calorite_poisoning = 0
+
+	if (prefs.read_preference(/datum/preference/toggle/muscle_gain_persistent))
+		muscle_real = persistence.muscle_real
 
 
 

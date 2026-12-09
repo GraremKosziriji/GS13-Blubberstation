@@ -54,6 +54,13 @@ export const weight_gain_permanent: FeatureToggle = {
   component: CheckboxInput,
 };
 
+export const muscle_gain_persistent: FeatureToggle = {
+  name: 'Persistent muscle',
+  description:
+    'Toggle whether endround/cryo muscle mas will become your new start muscle mass. This will override your starting muscle mass.',
+  component: CheckboxInput,
+};
+
 export const severe_fatness_penalty: FeatureToggle = {
   name: 'Severe fatness penalties',
   description:

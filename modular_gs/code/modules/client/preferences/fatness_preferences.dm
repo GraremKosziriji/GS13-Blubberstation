@@ -88,6 +88,15 @@
 /datum/preference/toggle/weight_gain_permanent/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	return
 
+/datum/preference/toggle/muscle_gain_persistent
+	category = WG_PREFERENCES
+	savefile_identifier = PREFERENCE_CHARACTER
+	savefile_key = "muscle_gain_persistent"
+	default_value = FALSE
+
+/datum/preference/toggle/muscle_gain_persistent/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
+	return
+
 /datum/preference/toggle/severe_fatness_penalty
 	category = WG_PREFERENCES
 	savefile_identifier = PREFERENCE_CHARACTER
